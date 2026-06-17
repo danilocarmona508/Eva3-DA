@@ -1,0 +1,16 @@
+{
+  "name": "cruz-azul-backend",
+  "version": "1.0.0",
+  "description": "Backend ERP Cruz Azul con MFA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "dotenv": "^16.4.5",
+    "speakeasy": "^2.0.0",
+    "qrcode": "^1.5.3"
+  }
+}

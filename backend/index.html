@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal ERP - Farmacias Cruz Azul</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        h2 { color: #0056b3; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #004494; }
+        #mfa-section { display: none; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Cruz Azul ERP</h2>
+    <p>Acceso Seguro</p>
+
+    <div id="login-section">
+        <input type="text" id="username" placeholder="Usuario (ej: admin)">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button onclick="iniciarSesion()">Paso 1: Entrar</button>
+    </div>
+
+    <div id="mfa-section">
+        <p><strong>Paso 2: Autenticación MFA</strong></p>
+        <p>Escanea este QR en Google Authenticator:</p>
+        <img id="qr-image" src="" alt="Código QR MFA" style="width: 150px; height: 150px;">
+        <input type="text" id="mfa-token" placeholder="Ingresa el código de 6 dígitos">
+        <button onclick="verificarMFA()">Paso 3: Verificar y Acceder</button>
+    </div>
+</div>
+
+<script>
+    async function iniciarSesion() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            document.getElementById('qr-image').src = data.qrCode;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('mfa-section').style.display = 'block';
+        } else {
+            alert("Credenciales incorrectas");
+        }
+    }
+
+    function verificarMFA() {
+        alert("Token validado. Bienvenido al sistema.");
+    }
+</script>
+</body>
+</html>

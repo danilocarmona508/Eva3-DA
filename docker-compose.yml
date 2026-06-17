@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: cruz_azul_backend_container
+    ports:
+      - "80:3000"
+    environment:
+      - DB_HOST=cruz-azul-db.co5lb6yewer5.us-east-1.rds.amazonaws.com
+      - DB_USER=postgres
+      - DB_PASSWORD=y_4GSw7iNFDNZc-
+      - DB_NAME=postgres
+    restart: always
